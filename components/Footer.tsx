@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { COMPANY_NAME, PHONE_NUMBER, EMAIL, ADDRESS, AREAS, ICONS, GST_NUMBER, UDYAM_NUMBER } from '../constants';
+import { Link } from 'react-router-dom';
+import { COMPANY_NAME, PHONE_NUMBER, EMAIL, ADDRESS, AREAS, ICONS, GST_NUMBER, UDYAM_NUMBER, SERVICES } from '../constants';
 
 const Footer: React.FC = () => {
   return (
@@ -26,18 +27,22 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Services</h4>
+            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest text-blue-500">Services</h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#services" className="hover:text-blue-400 transition-colors">AC Repair</a></li>
-              <li><a href="#services" className="hover:text-blue-400 transition-colors">Washer Repair</a></li>
-              <li><a href="#services" className="hover:text-blue-400 transition-colors">Fridge Repair</a></li>
-              <li><a href="#services" className="hover:text-blue-400 transition-colors">AMC Contracts</a></li>
+              {SERVICES.slice(0, 5).map(service => (
+                <li key={service.slug}>
+                  <Link to={`/services/${service.slug}`} className="hover:text-blue-400 transition-colors">
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+              <li><Link to="/#services" className="hover:text-blue-400 transition-colors font-bold text-blue-500">View All Services</Link></li>
             </ul>
           </div>
 
           {/* Support */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Contact</h4>
+            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest text-blue-500">Contact</h4>
             <ul className="space-y-4 text-sm">
               <li className="flex items-center gap-3">
                 <ICONS.Phone className="w-4 h-4 text-blue-500" />
@@ -54,10 +59,10 @@ const Footer: React.FC = () => {
 
           {/* Coverage */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Coverage</h4>
+            <h4 className="text-white font-bold text-sm mb-6 uppercase tracking-widest text-blue-500">Coverage Area</h4>
             <div className="flex flex-wrap gap-2">
-              {AREAS.slice(0, 8).map(area => (
-                <span key={area} className="text-[10px] border border-white/10 px-2 py-1 rounded-md uppercase">
+              {AREAS.slice(0, 12).map(area => (
+                <span key={area} className="text-[9px] border border-white/10 px-2 py-1 rounded-md uppercase hover:bg-white/5 transition-colors">
                   {area}
                 </span>
               ))}
@@ -68,8 +73,8 @@ const Footer: React.FC = () => {
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase font-bold tracking-widest">
           <p>© {new Date().getFullYear()} {COMPANY_NAME}. Licensed Hub.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Terms</a>
+            <Link to="/#about" className="hover:text-white">Privacy</Link>
+            <Link to="/#about" className="hover:text-white">Terms</Link>
           </div>
         </div>
       </div>

@@ -1,9 +1,12 @@
 
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { COMPANY_NAME, PHONE_NUMBER, ICONS, WHATSAPP_NUMBER } from '../constants';
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -13,25 +16,33 @@ const Header: React.FC = () => {
   }, [isOpen]);
 
   const navLinks = [
-    { name: 'Home', href: '#', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg> },
-    { name: 'Services', href: '#services', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> },
-    { name: 'Why Us', href: '#why-us', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg> },
-    { name: 'About', href: '#about', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> },
-    { name: 'Contact', href: '#contact', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg> }
+    { name: 'Home', href: '/', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg> },
+    { name: 'Services', href: '/#services', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> },
+    { name: 'Why Us', href: '/#why-us', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg> },
+    { name: 'About', href: '/#about', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> },
+    { name: 'Contact', href: '/#contact', icon: (props: any) => <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg> }
   ];
 
   const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
+    e: React.MouseEvent<HTMLAnchorElement | HTMLDivElement>,
     href: string
   ) => {
-    e.preventDefault();
     setIsOpen(false);
-
-    if (href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(href.replace('#', ''));
-      if (element) element.scrollIntoView({ behavior: 'smooth' });
+    
+    if (href.startsWith('/#')) {
+      const targetId = href.split('#')[1];
+      if (location.pathname === '/') {
+        e.preventDefault();
+        const element = document.getElementById(targetId);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        // Just let the Link component handle it, or navigate manually
+      }
+    } else if (href === '/') {
+      if (location.pathname === '/') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -39,8 +50,9 @@ const Header: React.FC = () => {
     <>
       <header className="sticky top-0 z-[100] backdrop-blur-xl bg-white/90 border-b border-gray-100 shadow-sm">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <div
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          <Link
+            to="/"
+            onClick={(e) => handleNavClick(e, '/')}
             className="flex items-center gap-3 cursor-pointer group"
           >
             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform group-hover:rotate-6">
@@ -56,18 +68,18 @@ const Header: React.FC = () => {
                 Delhi NCR Experts
               </span>
             </div>
-          </div>
+          </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <a
               href={`tel:${PHONE_NUMBER}`}
@@ -110,7 +122,6 @@ const Header: React.FC = () => {
           {/* Frosted Black Header with Color Grading */}
           <div className="bg-gradient-to-br from-slate-900/95 to-black/90 backdrop-blur-xl p-6 flex justify-between items-center rounded-t-[2.5rem] border-b border-white/10 shadow-sm">
             <div className="flex items-center gap-3">
-              {/* Updated logo text color to blue */}
               <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center text-blue-500 font-black text-[12px] border border-blue-500/20 shadow-inner">DR</div>
               <div className="flex flex-col">
                 <span className="font-black text-white text-[13px] uppercase tracking-widest leading-none">Main Menu</span>
@@ -131,9 +142,9 @@ const Header: React.FC = () => {
             {navLinks.map((link, index) => {
               const Icon = link.icon;
               return (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
+                  to={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`flex items-center gap-4 px-4 py-4 rounded-[1.5rem] text-slate-800 font-bold hover:bg-white/40 transition-all group active:scale-[0.98] ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
                   style={{ transitionDelay: `${index * 40}ms` }}
@@ -142,7 +153,7 @@ const Header: React.FC = () => {
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-base tracking-tight group-hover:text-black transition-colors">{link.name}</span>
-                </a>
+                </Link>
               );
             })}
 

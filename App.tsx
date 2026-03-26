@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header.tsx';
 import Hero from './components/Hero.tsx';
 import Services from './components/Services.tsx';
@@ -10,6 +11,7 @@ import Contact from './components/Contact.tsx';
 import Footer from './components/Footer.tsx';
 import FloatingActions from './components/FloatingActions.tsx';
 import QuickBookingModal from './components/QuickBookingModal.tsx';
+import ServiceDetail from './components/ServiceDetail.tsx';
 
 // Simple context-like state management for the modal
 export const useBookingModal = () => {
@@ -26,28 +28,45 @@ export const useBookingModal = () => {
   return { isOpen, service, openModal, closeModal };
 };
 
+const Home: React.FC<{ openModal: (s?: string) => void }> = ({ openModal }) => (
+  <>
+    <Hero onOpenBooking={() => openModal()} />
+    <Services onOpenBooking={(s) => openModal(s)} />
+    <WhyChooseUs />
+    <About />
+    <Reviews />
+    <Contact />
+  </>
+);
+
 const App: React.FC = () => {
   const { isOpen, service, openModal, closeModal } = useBookingModal();
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <main className="pb-24 md:pb-0">
-        <Hero onOpenBooking={() => openModal()} />
-        <Services onOpenBooking={(s) => openModal(s)} />
-        <WhyChooseUs />
-        <About />
-        <Reviews />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingActions onOpenBooking={() => openModal()} />
-      <QuickBookingModal 
-        isOpen={isOpen} 
-        onClose={closeModal} 
-        initialService={service} 
-      />
-    </div>
+    <Router>
+      <div className="min-h-screen bg-white">
+        <main className="pb-24 md:pb-0">
+          <Routes>
+            <Route path="/" element={
+              <>
+                <Header />
+                <Home openModal={openModal} />
+                <Footer />
+              </>
+            } />
+            <Route path="/services/:slug" element={
+              <ServiceDetail onOpenBooking={(s) => openModal(s)} />
+            } />
+          </Routes>
+        </main>
+        <FloatingActions onOpenBooking={() => openModal()} />
+        <QuickBookingModal 
+          isOpen={isOpen} 
+          onClose={closeModal} 
+          initialService={service} 
+        />
+      </div>
+    </Router>
   );
 };
 
