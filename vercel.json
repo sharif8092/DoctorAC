@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/privacy-policy/", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/terms/", "destination": "/index.html" },
+    { "source": "/services/ac-repair-service", "destination": "/index.html" },
+    { "source": "/services/ac-repair-service/", "destination": "/index.html" },
+    { "source": "/services/ac-gas-filling", "destination": "/index.html" },
+    { "source": "/services/ac-gas-filling/", "destination": "/index.html" },
+    { "source": "/services/ac-maintenance", "destination": "/index.html" },
+    { "source": "/services/ac-maintenance/", "destination": "/index.html" },
+    { "source": "/services/ac-on-rent", "destination": "/index.html" },
+    { "source": "/services/ac-on-rent/", "destination": "/index.html" },
+    { "source": "/services/old-ac-buy-sell", "destination": "/index.html" },
+    { "source": "/services/old-ac-buy-sell/", "destination": "/index.html" },
+    { "source": "/services/washing-machine-repair", "destination": "/index.html" },
+    { "source": "/services/washing-machine-repair/", "destination": "/index.html" },
+    { "source": "/services/fridge-repair", "destination": "/index.html" },
+    { "source": "/services/fridge-repair/", "destination": "/index.html" },
+    { "source": "/services/ac-installation", "destination": "/index.html" },
+    { "source": "/services/ac-installation/", "destination": "/index.html" },
+    { "source": "/services/ac-amc-service", "destination": "/index.html" },
+    { "source": "/services/ac-amc-service/", "destination": "/index.html" },
+    { "source": "/services/appliance-rentals", "destination": "/index.html" },
+    { "source": "/services/appliance-rentals/", "destination": "/index.html" }
+  ]
+}

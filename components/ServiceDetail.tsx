@@ -20,6 +20,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
       ? `${service.desc} Independent repair service by ${COMPANY_NAME} in ${LOCATION}. Open ${WORKING_HOURS}.`
       : `The requested service page could not be found on ${COMPANY_NAME}.`,
     path: service ? `/services/${service.slug}` : '/services',
+    robots: service ? 'index, follow' : 'noindex, follow',
   });
 
   useEffect(() => {

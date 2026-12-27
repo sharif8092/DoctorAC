@@ -1,0 +1,29 @@
+# Netlify / Cloudflare Pages SPA rewrite rules
+# Valid client-side routes serve index.html with HTTP 200
+/privacy-policy                     /index.html   200
+/privacy-policy/                    /index.html   200
+/terms                              /index.html   200
+/terms/                             /index.html   200
+/services/ac-repair-service         /index.html   200
+/services/ac-repair-service/        /index.html   200
+/services/ac-gas-filling            /index.html   200
+/services/ac-gas-filling/           /index.html   200
+/services/ac-maintenance            /index.html   200
+/services/ac-maintenance/           /index.html   200
+/services/ac-on-rent                /index.html   200
+/services/ac-on-rent/               /index.html   200
+/services/old-ac-buy-sell           /index.html   200
+/services/old-ac-buy-sell/          /index.html   200
+/services/washing-machine-repair    /index.html   200
+/services/washing-machine-repair/   /index.html   200
+/services/fridge-repair             /index.html   200
+/services/fridge-repair/            /index.html   200
+/services/ac-installation           /index.html   200
+/services/ac-installation/          /index.html   200
+/services/ac-amc-service            /index.html   200
+/services/ac-amc-service/           /index.html   200
+/services/appliance-rentals         /index.html   200
+/services/appliance-rentals/        /index.html   200
+
+# Genuine invalid URLs retain HTTP 404 status while rendering the React 404 view
+/*                                  /index.html   404

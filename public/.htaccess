@@ -1,0 +1,26 @@
+DirectoryIndex index.html
+ErrorDocument 404 /index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Preserve direct access to existing files and directories (static assets, images, robots.txt, sitemap.xml, index.html)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Valid client-side SPA routes -> serve index.html with HTTP 200
+  RewriteRule ^(privacy-policy|terms)/?$ index.html [L,NC]
+  RewriteRule ^services/(ac-repair-service|ac-gas-filling|ac-maintenance|ac-on-rent|old-ac-buy-sell|washing-machine-repair|fridge-repair|ac-installation|ac-amc-service|appliance-rentals)/?$ index.html [L,NC]
+
+  # Genuine invalid URLs -> return HTTP 404 (renders React 404 view via ErrorDocument 404)
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Prevent stale SPA shell caching while allowing hashed assets to cache long-term
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

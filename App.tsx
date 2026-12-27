@@ -77,6 +77,7 @@ const NotFound: React.FC = () => {
     title: `Page Not Found | ${COMPANY_NAME}`,
     description: `The requested page could not be found on ${COMPANY_NAME}.`,
     path: '/404',
+    robots: 'noindex, follow',
   });
 
   return (
