@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { COMPANY_NAME, PHONE_NUMBER, ICONS, WHATSAPP_NUMBER } from '../constants';
+import { COMPANY_NAME, PHONE_NUMBER, ICONS, WHATSAPP_NUMBER, LOCATION } from '../constants';
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,10 +62,10 @@ const Header: React.FC = () => {
             </div>
             <div>
               <span className="block text-xl font-black text-slate-900 uppercase tracking-tighter leading-none">
-                Doctor Ac Repair
+                {COMPANY_NAME}
               </span>
               <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-1 block">
-                Delhi NCR Experts
+                {LOCATION}
               </span>
             </div>
           </Link>
@@ -122,10 +122,10 @@ const Header: React.FC = () => {
           {/* Frosted Black Header with Color Grading */}
           <div className="bg-gradient-to-br from-slate-900/95 to-black/90 backdrop-blur-xl p-6 flex justify-between items-center rounded-t-[2.5rem] border-b border-white/10 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center text-blue-500 font-black text-[12px] border border-blue-500/20 shadow-inner">DR</div>
+              <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center text-blue-500 font-black text-[12px] border border-blue-500/20 shadow-inner">DA</div>
               <div className="flex flex-col">
                 <span className="font-black text-white text-[13px] uppercase tracking-widest leading-none">Main Menu</span>
-                <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-1 opacity-80">Authorized Hub</span>
+                <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-1 opacity-80">Independent Repair Service</span>
               </div>
             </div>
             <button
@@ -171,7 +171,7 @@ const Header: React.FC = () => {
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-sm font-black tracking-tight leading-none mb-1">Call AC Specialist</span>
-                    <span className="text-[10px] font-bold uppercase opacity-80">Same Day Arrival</span>
+                    <span className="text-[10px] font-bold uppercase opacity-80">Mon–Sun • 8 AM–9 PM IST</span>
                   </div>
                 </a>
 
@@ -194,8 +194,8 @@ const Header: React.FC = () => {
 
           {/* Panel Footer - Premium Grading */}
           <div className="p-6 bg-white/20 backdrop-blur-xl border-t border-black/5 text-center rounded-b-[2.5rem]">
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-1 leading-none">Doctor Repair Delhi</p>
-            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest opacity-60">Authorized Service Hub • NCR</p>
+            <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-1 leading-none">{COMPANY_NAME}</p>
+            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest opacity-60">Independent Repair Service • {LOCATION}</p>
           </div>
         </div>
       </div>

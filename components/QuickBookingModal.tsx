@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { WHATSAPP_NUMBER, ICONS, COMPANY_NAME } from '../constants';
+import { Link } from 'react-router-dom';
+import { WHATSAPP_NUMBER, ICONS, COMPANY_NAME, WORKING_HOURS } from '../constants';
 
 interface QuickBookingModalProps {
   isOpen: boolean;
@@ -59,7 +60,7 @@ const QuickBookingModal: React.FC<QuickBookingModalProps> = ({ isOpen, onClose, 
           </button>
           
           <h3 className="text-3xl font-black tracking-tight mb-2">Quick Booking</h3>
-          <p className="text-blue-100 font-medium opacity-80 uppercase text-[10px] tracking-widest">Authorized Doctor Repair Dispatch</p>
+          <p className="text-blue-100 font-medium opacity-80 uppercase text-[10px] tracking-widest">Independent Repair Service Dispatch</p>
         </div>
         
         <form onSubmit={handleSubmit} className="p-8 md:p-10 space-y-6">
@@ -112,8 +113,14 @@ const QuickBookingModal: React.FC<QuickBookingModalProps> = ({ isOpen, onClose, 
             <ICONS.WhatsApp className="w-6 h-6" />
           </button>
           
-          <p className="text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest">
-            Same Day Support Guaranteed
+          <p className="text-center text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-relaxed">
+            {WORKING_HOURS} • Estimates shared before work begins
+          </p>
+          <p className="text-center text-[11px] text-slate-500">
+            See{' '}
+            <Link to="/terms" onClick={onClose} className="text-blue-600 hover:underline font-semibold">Terms & Warranty</Link>{' '}
+            and{' '}
+            <Link to="/privacy-policy" onClick={onClose} className="text-blue-600 hover:underline font-semibold">Privacy Policy</Link>.
           </p>
         </form>
       </div>

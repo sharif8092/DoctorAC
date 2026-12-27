@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
-import { PHONE_NUMBER, WHATSAPP_NUMBER, ADDRESS, ICONS, COMPANY_NAME } from '../constants';
+import { Link } from 'react-router-dom';
+import { PHONE_NUMBER, WHATSAPP_NUMBER, LOCATION, WORKING_HOURS, ICONS } from '../constants';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -30,8 +31,8 @@ const Contact: React.FC = () => {
                 <span className="text-blue-400">Hub</span>
               </h2>
 
-              <p className="text-blue-100/60 mb-10 text-sm md:text-base">
-                Real-time dispatch monitored across Delhi NCR. Guaranteed <span className="text-white font-bold">Same Day Service</span>.
+              <p className="text-blue-100/70 mb-10 text-sm md:text-base">
+                Schedule appliance repair in {LOCATION}. Working hours: <span className="text-white font-bold">{WORKING_HOURS}</span>. Appointments are subject to technician availability.
               </p>
 
               <div className="space-y-6">
@@ -50,9 +51,10 @@ const Contact: React.FC = () => {
                 </a>
               </div>
 
-              <div className="mt-12 pt-8 border-t border-white/10">
-                <p className="text-[10px] font-black text-white/30 uppercase tracking-widest mb-2">Headquarters</p>
-                <p className="text-[11px] text-white/50 leading-relaxed">{ADDRESS}</p>
+              <div className="mt-12 pt-8 border-t border-white/10 space-y-2">
+                <p className="text-[10px] font-black text-white/40 uppercase tracking-widest">Service Location & Hours</p>
+                <p className="text-sm text-white/80 font-semibold">{LOCATION}</p>
+                <p className="text-xs text-white/60">{WORKING_HOURS}</p>
               </div>
             </div>
 
@@ -103,8 +105,13 @@ const Contact: React.FC = () => {
                   type="submit"
                   className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl text-lg shadow-xl transition-all transform active:scale-95"
                 >
-                  Book Specialist Now
+                  Book Appointment
                 </button>
+                <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                  Submitting opens WhatsApp with your request details. Service charges are shared before work begins. View{' '}
+                  <Link to="/privacy-policy" className="text-blue-600 hover:underline font-semibold">Privacy Policy</Link> and{' '}
+                  <Link to="/terms" className="text-blue-600 hover:underline font-semibold">Terms & Warranty</Link>.
+                </p>
               </form>
             </div>
           </div>

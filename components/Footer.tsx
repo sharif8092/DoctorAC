@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY_NAME, PHONE_NUMBER, EMAIL, ADDRESS, AREAS, ICONS, GST_NUMBER, UDYAM_NUMBER, SERVICES } from '../constants';
+import { COMPANY_NAME, PHONE_NUMBER, LOCATION, WORKING_HOURS, WEBSITE_URL, AREAS, ICONS, DISCLAIMER, SERVICES } from '../constants';
 
 const Footer: React.FC = () => {
   return (
@@ -12,17 +12,16 @@ const Footer: React.FC = () => {
           <div className="space-y-6">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
-                 DR
+                 DA
               </div>
               <span className="text-xl font-black text-white tracking-tighter uppercase">{COMPANY_NAME}</span>
             </div>
             <p className="text-sm leading-relaxed">
-              Legally registered enterprise providing premium appliance maintenance. MSME Verified service across Delhi NCR.
+              Independent appliance repair service provider in {LOCATION}. In-house technicians available {WORKING_HOURS}.
             </p>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-600 space-y-1">
-               <p>GST: {GST_NUMBER}</p>
-               <p>Udyam: {UDYAM_NUMBER}</p>
-            </div>
+            <a href={WEBSITE_URL} className="inline-block text-xs text-blue-400 hover:text-blue-300 font-bold">
+              {WEBSITE_URL}
+            </a>
           </div>
 
           {/* Quick Links */}
@@ -46,13 +45,17 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-sm">
               <li className="flex items-center gap-3">
                 <ICONS.Phone className="w-4 h-4 text-blue-500" />
-                <span className="text-white font-bold">{PHONE_NUMBER}</span>
+                <a href={`tel:${PHONE_NUMBER}`} className="text-white font-bold hover:text-blue-400">{PHONE_NUMBER}</a>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-4 h-4 mt-1">
+                <div className="w-4 h-4 mt-1 shrink-0">
                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
                 </div>
-                <p className="text-xs">{ADDRESS}</p>
+                <p className="text-xs">{LOCATION}</p>
+              </li>
+              <li className="text-xs text-gray-400">
+                <span className="block font-bold text-gray-300 mb-1">Working Hours</span>
+                {WORKING_HOURS}
               </li>
             </ul>
           </div>
@@ -70,11 +73,19 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
+        <div className="border-t border-white/10 pt-6 mb-6">
+          <p className="text-xs md:text-sm text-slate-300 leading-relaxed text-center max-w-4xl mx-auto">
+            <strong className="text-white">Disclaimer:</strong> {DISCLAIMER}
+          </p>
+        </div>
+
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase font-bold tracking-widest">
-          <p>© {new Date().getFullYear()} {COMPANY_NAME}. Licensed Hub.</p>
-          <div className="flex gap-6">
-            <Link to="/#about" className="hover:text-white">Privacy</Link>
-            <Link to="/#about" className="hover:text-white">Terms</Link>
+          <p>© {new Date().getFullYear()} {COMPANY_NAME}. Independent Repair Service.</p>
+          <div className="flex flex-wrap justify-center gap-6">
+            <Link to="/#about" className="hover:text-white">About Us</Link>
+            <Link to="/#contact" className="hover:text-white">Contact</Link>
+            <Link to="/terms" className="hover:text-white">Terms & Warranty</Link>
+            <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
           </div>
         </div>
       </div>

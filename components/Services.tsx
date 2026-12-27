@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { WHATSAPP_NUMBER, PHONE_NUMBER, SERVICES } from '../constants';
+import { WHATSAPP_NUMBER, PHONE_NUMBER, SERVICES, LOCATION } from '../constants';
 
 interface ServicesProps {
   onOpenBooking: (service: string) => void;
@@ -23,7 +23,7 @@ const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
       <div className="container mx-auto px-6 md:px-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto mb-16 md:mb-24">
           <div className="inline-flex items-center gap-3 px-6 py-2 bg-blue-500/20 backdrop-blur-md rounded-full mb-6 border border-blue-400/30">
-            <span className="text-blue-100 font-black text-[10px] uppercase tracking-[0.3em]">Authorized Center</span>
+            <span className="text-blue-100 font-black text-[10px] uppercase tracking-[0.3em]">Independent Repair Service</span>
           </div>
           
           <h2 className="text-4xl md:text-7xl font-black text-white mb-6 leading-tight tracking-tight">
@@ -32,7 +32,7 @@ const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
           </h2>
           
           <p className="text-lg md:text-2xl text-blue-100/70 leading-relaxed max-w-2xl mx-auto">
-            Authorized repair and rental solutions designed for Delhi. Factory-grade expertise with local speed.
+            Independent repair and rental solutions in {LOCATION}. Experienced in-house technicians with transparent upfront estimates.
           </p>
         </div>
 
@@ -93,10 +93,10 @@ const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
 
         <div className="mt-20">
           <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-8 md:p-16 flex flex-col lg:flex-row items-center justify-between gap-8 group/banner hover:border-blue-400/30 transition-all duration-500">
-             <div className="text-center lg:text-left">
-               <h4 className="text-2xl md:text-4xl font-black text-white mb-2 group-hover/banner:translate-x-1 transition-transform tracking-tighter lowercase">Need a Rental <span className="text-blue-400">AC?</span></h4>
-               <p className="text-blue-100/70 text-base md:text-lg">Special prices for <span className="text-white font-bold underline decoration-blue-500 decoration-2 underline-offset-4">Delhi NCR </span>. Units starting at ₹12000/session</p>
-             </div>
+               <div className="text-center lg:text-left">
+                 <h4 className="text-2xl md:text-4xl font-black text-white mb-2 group-hover/banner:translate-x-1 transition-transform tracking-tighter lowercase">Need a Rental <span className="text-blue-400">AC?</span></h4>
+                 <p className="text-blue-100/70 text-base md:text-lg">Contact us for current rental availability, pricing, and terms in {LOCATION}. <Link to="/terms#charges" className="text-white font-bold underline decoration-blue-500 decoration-2 underline-offset-4">View service charges & warranty</Link>.</p>
+               </div>
              <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
                 <a href={`tel:${PHONE_NUMBER}`} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-black text-center flex items-center justify-center gap-3 transition-all shadow-xl hover:shadow-blue-600/30 hover:-translate-y-1 active:scale-95 uppercase text-xs tracking-widest">
                   Check Availability

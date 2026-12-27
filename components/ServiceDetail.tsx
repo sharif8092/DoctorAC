@@ -1,7 +1,8 @@
 
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { SERVICES, PHONE_NUMBER, WHATSAPP_NUMBER, ICONS } from '../constants';
+import { SERVICES, COMPANY_NAME, PHONE_NUMBER, WHATSAPP_NUMBER, LOCATION, WORKING_HOURS, DISCLAIMER, ICONS } from '../constants';
+import { usePageMeta } from '../seo';
 import Header from './Header';
 import Footer from './Footer';
 
@@ -12,6 +13,14 @@ interface ServiceDetailProps {
 const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES.find(s => s.slug === slug);
+
+  usePageMeta({
+    title: service ? `${service.title} in ${LOCATION} | ${COMPANY_NAME}` : `Service Not Found | ${COMPANY_NAME}`,
+    description: service
+      ? `${service.desc} Independent repair service by ${COMPANY_NAME} in ${LOCATION}. Open ${WORKING_HOURS}.`
+      : `The requested service page could not be found on ${COMPANY_NAME}.`,
+    path: service ? `/services/${service.slug}` : '/services',
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -34,39 +43,45 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
       <Header />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="relative py-20 md:py-32 overflow-hidden">
+        <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center overflow-hidden bg-slate-950">
           <div className="absolute inset-0 z-0">
             <img 
-              src={service.img} 
-              alt={service.title} 
-              className="w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop" 
+              alt="Technical Background" 
+              className="w-full h-full object-cover opacity-30"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"></div>
+            <div className="absolute inset-0 bg-dots opacity-10"></div>
           </div>
           
           <div className="container mx-auto px-6 relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/20 backdrop-blur-md rounded-full mb-6 border border-blue-400/30">
-                <span className="text-blue-400 font-black text-[10px] uppercase tracking-widest">{service.badge}</span>
+            <div className="max-w-4xl">
+              <div className="inline-flex items-center gap-2 bg-blue-500/10 backdrop-blur-xl border border-blue-400/30 px-4 py-1.5 rounded-full mb-8">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                <span className="text-blue-100 font-black text-[10px] uppercase tracking-[0.2em]">{service.badge}</span>
               </div>
-              <h1 className="text-4xl md:text-7xl font-black text-white mb-6 leading-tight">
+              <h1 className="text-4xl md:text-8xl font-black text-white mb-6 leading-[1.1] md:leading-[0.95] tracking-tight">
                 {service.title}
               </h1>
-              <p className="text-xl md:text-2xl text-slate-300 mb-10 leading-relaxed">
+              <p className="text-lg md:text-2xl text-blue-100/70 mb-10 leading-relaxed max-w-2xl font-medium">
                 {service.h3}
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <button 
                   onClick={() => onOpenBooking(service.title)}
-                  className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20"
+                  className="bg-blue-600 text-white px-10 py-5 rounded-2xl font-black text-lg uppercase tracking-widest hover:bg-blue-500 transition-all shadow-[0_20px_40px_-10px_rgba(37,99,235,0.5)] active:scale-95"
                 >
-                  Book Service Now
+                  Book Now
                 </button>
                 <a 
                   href={`tel:${PHONE_NUMBER}`}
-                  className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-white/20 transition-all"
+                  className="bg-white/5 backdrop-blur-xl text-white border border-white/10 px-10 py-5 rounded-2xl font-black text-lg uppercase tracking-widest hover:bg-white/10 transition-all flex items-center justify-center gap-3"
                 >
-                  Call Specialist
+                  <ICONS.Phone className="w-6 h-6" />
+                  Call Expert
                 </a>
               </div>
             </div>
@@ -79,21 +94,24 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8 lowercase tracking-tighter">
-                  Expert <span className="text-blue-600">{service.title}</span> in Delhi NCR
+                  Independent <span className="text-blue-600">{service.title}</span> in {LOCATION}
                 </h2>
                 <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                   <p>{service.desc}</p>
                   <p>
-                    At Doctor Repair, we provide professional and reliable {service.title.toLowerCase()} services across all major areas of Delhi, Noida, Gurgaon, and Faridabad. Our team of certified technicians is equipped with modern tools and genuine spare parts to ensure high-quality repairs.
+                    At {COMPANY_NAME}, our in-house technicians provide independent {service.title.toLowerCase()} across {LOCATION}. Inspection and repair charges are shared clearly before work begins, and work proceeds only after your approval.
+                  </p>
+                  <p className="text-xs text-slate-500 bg-white border border-slate-200 rounded-2xl p-4 leading-relaxed">
+                    <strong className="text-slate-700">Disclaimer:</strong> {DISCLAIMER}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                     {[
-                      "Same Day Service",
-                      "Certified Technicians",
-                      "Genuine Spare Parts",
-                      "90 Days Warranty",
+                      "Mon–Sun, 8 AM–9 PM IST",
+                      "In-House Technicians",
+                      "Quality Spare Parts",
+                      "Upfront Cost Estimates",
                       "Doorstep Service",
-                      "Affordable Rates"
+                      "Written Warranty Terms"
                     ].map((feature, i) => (
                       <div key={i} className="flex items-center gap-3">
                         <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
@@ -103,6 +121,9 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
                       </div>
                     ))}
                   </div>
+                  <p className="text-sm pt-2">
+                    <Link to="/terms#charges" className="text-blue-600 font-bold hover:underline">Read Service Charges & Warranty Conditions →</Link>
+                  </p>
                 </div>
               </div>
               <div className="relative">
@@ -115,7 +136,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
                       <ICONS.Phone className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Available 24/7</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{WORKING_HOURS}</p>
                       <p className="text-xl font-black text-slate-900">{PHONE_NUMBER}</p>
                     </div>
                   </div>
@@ -146,7 +167,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ onOpenBooking }) => {
               <div className="relative z-10 text-center max-w-3xl mx-auto">
                 <h2 className="text-3xl md:text-5xl font-black text-white mb-6">Ready to fix your appliance?</h2>
                 <p className="text-slate-400 text-lg md:text-xl mb-10">
-                  Join 10,000+ happy customers in Delhi NCR. Book your technician today and get a ₹200 discount on your first service.
+                  Book an appointment with {COMPANY_NAME} in {LOCATION}. Service charges are shared upfront before repair begins. Open {WORKING_HOURS}.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <button 

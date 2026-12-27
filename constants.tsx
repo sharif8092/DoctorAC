@@ -1,32 +1,27 @@
 
 import React from 'react';
 
-export const COMPANY_NAME = "Doctor Repair";
-export const BRAND_NAME = "Doctor Repair Delhi";
+export const COMPANY_NAME = "Doctor AC";
+export const BRAND_NAME = "Doctor AC";
+export const WEBSITE_URL = "https://doctorac.in/";
 export const PHONE_NUMBER = "+919310219055";
 export const WHATSAPP_NUMBER = "+919310219055";
-export const EMAIL = "help@doctorrepair.in";
-export const GST_NUMBER = "07AAZFD1338B1ZH";
-export const UDYAM_NUMBER = "UDYAM-DL-09-0043493";
+export const EMAIL = "help@doctorac.in";
+export const LOCATION = "Delhi, India";
+export const WORKING_HOURS = "Monday–Sunday, 8 AM–9 PM IST";
 export const ADDRESS = "Ground Floor Shop, Jai Ram House, Block-B, Hari Nagar Part-2, Badarpur, New Delhi - 110044";
+export const DISCLAIMER = "Doctor AC is an independent appliance repair service provider and is not affiliated with or authorized by any appliance manufacturer.";
+export const BRAND_NOTE = "All brand names and logos are used for identification purposes only.";
 
-export const AREAS = ["Noida", "Ghaziabad", "Gurgaon", "Faridabad", "Greater Noida", "New Delhi",
-  "Badarpur", "South East Delhi", "Rohini", "Dwarka", "Janakpuri", "Laxmi Nagar", "Karol Bagh",
-  "Pitampura", "Saket", "Vasant Kunj", "Punjabi Bagh", "Shahdara", "Preet Vihar", "Mayur Vihar", "Nehru Place",
-  "Connaught Place", "Rajouri Garden", "Paschim Vihar", "Tilak Nagar", "Kalkaji", "Ashok Vihar", "Moti Nagar",
-  "Vikaspuri", "R.K. Puram", "Sanjay Gandhi Transport Nagar", "Lodhi Colony", "Jangpura", "Nizamuddin",
-  "Chandni Chowk", "Karol Bagh", "Sadar Bazaar", "Daryaganj", "Paharganj", "Shivaji Place", "Shalimar Bagh",
-  "Model Town", "Azadpur", "Adarsh Nagar", "Bawana", "Mangol Puri", "Rohini", "Pitampura", "Dwarka", "Janakpuri", "Laxmi Nagar", "Karol Bagh",
-  "Saket", "Vasant Kunj", "Punjabi Bagh", "Shahdara", "Preet Vihar", "Mayur Vihar", "Nehru Place",
-  "Connaught Place", "Rajouri Garden", "Paschim Vihar", "Tilak Nagar", "Kalkaji", "Ashok Vihar", "Moti Nagar",
-  "Vikaspuri", "R.K. Puram", "Sanjay Gandhi Transport Nagar", "Lodhi Colony", "Jangpura", "Nizamuddin",
-  "Chandni Chowk", "Karol Bagh", "Sadar Bazaar", "Daryaganj", "Paharganj", "Shivaji Place", "Shalimar Bagh",
-  "Model Town", "Azadpur", "Adarsh Nagar", "Bawana", "Mangol Puri", "Rohini", "Pitampura", "Dwarka", "Janakpuri", "Laxmi Nagar", "Karol Bagh",
-  "Saket", "Vasant Kunj", "Punjabi Bagh", "Shahdara", "Preet Vihar", "Mayur Vihar", "Nehru Place",
-  "Connaught Place", "Rajouri Garden", "Paschim Vihar", "Tilak Nagar", "Kalkaji", "Ashok Vihar", "Moti Nagar",
-  "Vikaspuri", "R.K. Puram", "Sanjay Gandhi Transport Nagar", "Lodhi Colony", "Jangpura", "Nizamuddin",
-  "Chandni Chowk", "Karol Bagh", "Sadar Bazaar", "Daryaganj", "Paharganj", "Shivaji Place", "Shalimar Bagh",
-  "Model Town", "Azadpur", "Adarsh Nagar", "Bawana", "Mangol Puri"
+export const AREAS = [
+  "Delhi", "New Delhi", "Badarpur", "South East Delhi", "Rohini", "Dwarka",
+  "Janakpuri", "Laxmi Nagar", "Karol Bagh", "Pitampura", "Saket", "Vasant Kunj",
+  "Punjabi Bagh", "Shahdara", "Preet Vihar", "Mayur Vihar", "Nehru Place",
+  "Connaught Place", "Rajouri Garden", "Paschim Vihar", "Tilak Nagar", "Kalkaji",
+  "Ashok Vihar", "Moti Nagar", "Vikaspuri", "R.K. Puram", "Lodhi Colony",
+  "Jangpura", "Nizamuddin", "Chandni Chowk", "Sadar Bazaar", "Daryaganj",
+  "Paharganj", "Shalimar Bagh", "Model Town", "Azadpur", "Adarsh Nagar",
+  "Bawana", "Mangol Puri", "Noida", "Ghaziabad", "Gurgaon", "Faridabad", "Greater Noida"
 ];
 
 export const ICONS = {
@@ -113,9 +108,9 @@ export const SERVICES = [
     num: "01",
     slug: "ac-repair-service",
     title: "AC Repair & Service",
-    h3: "Reliable AC Repair in Delhi",
-    desc: "Expert diagnosis and fixing of all types of Split and Window ACs. We fix cooling issues, gas leakage, and noise problems.",
-    img: "ac3.png",
+    h3: "AC Repair in Delhi",
+    desc: "Diagnosis and repair for Split and Window ACs, including cooling issues, gas leakage, and noise problems.",
+    img: "/ac3.png",
     icon: (props: any) => <ICONS.AC {...props} />,
     badge: "Popular"
   },
@@ -123,9 +118,9 @@ export const SERVICES = [
     num: "02",
     slug: "ac-gas-filling",
     title: "AC Gas Filling",
-    h3: "Professional AC Gas Filling",
-    desc: "Ensuring optimal cooling with precise gas pressure checks and refilling. We use high-quality R32, R410A, and R22 gases.",
-    img: "ac4.png",
+    h3: "AC Gas Refilling Service",
+    desc: "Gas pressure checks and refilling for Split and Window ACs using R32, R410A, and R22 refrigerants as applicable.",
+    img: "/ac4.png",
     icon: (props: any) => <ICONS.Gas {...props} />,
     badge: "Essential"
   },
@@ -133,81 +128,81 @@ export const SERVICES = [
     num: "03",
     slug: "ac-maintenance",
     title: "AC Maintenance",
-    h3: "Express AC Service & Clean",
-    desc: "Deep jet cleaning of indoor and outdoor units to improve efficiency and air quality. Regular maintenance to prevent breakdowns.",
-    img: "technicians_work.png",
+    h3: "AC Cleaning & Maintenance",
+    desc: "Jet cleaning of indoor and outdoor units to support efficient airflow and routine upkeep.",
+    img: "/technicians_work.png",
     icon: (props: any) => <ICONS.Maintenance {...props} />,
-    badge: "Bestseller"
+    badge: "Maintenance"
   },
   {
     num: "04",
     slug: "ac-on-rent",
     title: "AC on Rent",
-    h3: "Window & Split AC Renting",
-    desc: "Affordable AC rental services for homes and offices in Delhi NCR. Low maintenance cost and quick installation.",
-    img: "ac2.png",
+    h3: "Window & Split AC Rentals",
+    desc: "AC rental options for homes and offices in Delhi, India. Contact us for current availability and rental terms.",
+    img: "/ac2.png",
     icon: (props: any) => <ICONS.Rental {...props} />,
-    badge: "Seasonal Deal"
+    badge: "Seasonal"
   },
   {
     num: "05",
     slug: "old-ac-buy-sell",
     title: "Old AC Buy & Sell",
-    h3: "Best Price for Used ACs",
-    desc: "Looking to sell your old AC? We buy scrap or working ACs at the best market rates in Delhi. Instant cash payout.",
-    img: "ac5.png",
+    h3: "Buy & Sell Used ACs",
+    desc: "Looking to sell or purchase a used AC in Delhi? Contact our team for inspection and current market valuation.",
+    img: "/ac5.png",
     icon: (props: any) => <ICONS.Sell {...props} />,
-    badge: "Instant Cash"
+    badge: "Buy / Sell"
   },
   {
     num: "06",
     slug: "washing-machine-repair",
     title: "Washing Machine Repair",
-    h3: "Washing Machine Repair in Delhi NCR",
-    desc: "Complete repair solutions for Top Load, Front Load, and Semi-Automatic washing machines by experienced technicians.",
-    img: "washer.png",
+    h3: "Washing Machine Repair in Delhi",
+    desc: "Repair service for Top Load, Front Load, and Semi-Automatic washing machines by our in-house technicians.",
+    img: "/washer.png",
     icon: (props: any) => <ICONS.Washer {...props} />,
-    badge: "24/7 Service"
+    badge: "Home Service"
   },
   {
     num: "07",
     slug: "fridge-repair",
     title: "Fridge Repair",
-    h3: "Fridge Repair Service Near Me",
-    desc: "Double door, single door, and side-by-side refrigerator repair. Expert gas refilling and compressor replacement.",
-    img: "fridge.png",
+    h3: "Refrigerator Repair Service",
+    desc: "Single door, double door, and side-by-side refrigerator repair, including gas refilling and cooling diagnostics.",
+    img: "/fridge.png",
     icon: (props: any) => <ICONS.Fridge {...props} />,
-    badge: "Best Value"
+    badge: "Repair"
   },
   {
     num: "08",
     slug: "ac-installation",
     title: "AC Installation",
-    h3: "Professional AC Installation",
-    desc: "Secure mounting and gas pressure testing. We provide copper piping and expert bracket fitting services.",
-    img: "ac6.png",
+    h3: "AC Installation & Uninstallation",
+    desc: "Wall mounting, bracket fitting, copper piping, and pressure checks for Split and Window ACs.",
+    img: "/ac6.png",
     icon: (props: any) => <ICONS.Installation {...props} />,
-    badge: "Expert Team"
+    badge: "Installation"
   },
   {
     num: "09",
     slug: "ac-amc-service",
     title: "AC AMC Service",
-    h3: "AC AMC Service in Delhi",
-    desc: "Affordable Annual Maintenance Contracts (AMC). Unlimited service visits and preventive maintenance included.",
-    img: "amc.png",
+    h3: "Annual Maintenance Plans",
+    desc: "Scheduled annual maintenance plans for residential and office ACs. Plan scope and charges are shared before signup.",
+    img: "/amc.png",
     icon: (props: any) => <ICONS.AMC {...props} />,
-    badge: "Most Saved"
+    badge: "AMC Plan"
   },
   {
     num: "10",
     slug: "appliance-rentals",
     title: "Appliance Rentals",
-    h3: "Fridge & Washer on Rent",
-    desc: "Don't want to buy? Rent high-quality washing machines and fridges at the lowest monthly prices in Rohini & Dwarka.",
-    img: "acrental.png",
+    h3: "Fridge & Washer Rentals",
+    desc: "Contact us for current washing machine and refrigerator rental availability and monthly terms in Delhi, India.",
+    img: "/acrental.png",
     icon: (props: any) => <ICONS.Rental {...props} />,
-    badge: "Affordable"
+    badge: "Rentals"
   }
 ];
 

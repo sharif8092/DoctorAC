@@ -1,38 +1,17 @@
 
-import React, { useState, useEffect } from 'react';
-import { PHONE_NUMBER, WHATSAPP_NUMBER, ICONS, COMPANY_NAME } from '../constants';
+import React, { useState } from 'react';
+import { WHATSAPP_NUMBER, ICONS, COMPANY_NAME, LOCATION, WORKING_HOURS, DISCLAIMER } from '../constants';
 
 const slides = [
   {
-    title: "Best AC Repair Service in Delhi NCR – Fast & Affordable",
-    subtitle: "Certified & authorized AC technicians in Delhi for Split and Window AC repair, gas refilling, cooling issues, installation & maintenance.",
-    bgImage: "ac1.png",
-    mainImage: "ac2.png",
-    tag: "90 Days Warranty",
-    highlight: "AC Service Expert",
+    title: "AC & Appliance Repair in Delhi, India",
+    subtitle: "Independent repair service with in-house technicians for Split and Window AC repair, gas refilling, installation & maintenance.",
+    bgImage: "/ac1.png",
+    mainImage: "/ac2.png",
+    highlight: `${COMPANY_NAME} • Independent Repair Service`,
     cta: "Book AC Repair",
     color: "blue"
-  },
-  // {
-  //   title: "Washer Service Specialist",
-  //   subtitle: "Expert fixing for LG, Samsung & IFB. Same-day doorstep service in Delhi NCR with original parts.",
-  //   bgImage: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?q=80&w=2070&auto=format&fit=crop",
-  //   mainImage: "https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?q=80&w=2070&auto=format&fit=crop",
-  //   tag: "Genuine Spare Parts",
-  //   highlight: "Washing Machine",
-  //   cta: "Fix My Washer",
-  //   color: "indigo"
-  // },
-  // {
-  //   title: "Fridge Expert Repair",
-  //   subtitle: "Double Door & Side-by-Side refrigerator expert. Fast gas refilling & compressor solutions.",
-  //   bgImage: "https://images.unsplash.com/photo-1584622781564-1d9876a13d00?q=80&w=2070&auto=format&fit=crop",
-  //   mainImage: "https://images.unsplash.com/photo-1571175439180-f132e82ce53e?q=80&w=2070&auto=format&fit=crop",
-  //   tag: "Verified Technicians",
-  //   highlight: "Refrigerator Fix",
-  //   cta: "Repair Fridge",
-  //   color: "cyan"
-  // }
+  }
 ];
 
 interface HeroProps {
@@ -118,17 +97,21 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </a>
             </div>
 
-            <div className="flex items-center gap-8 opacity-50">
+            <div className="flex flex-wrap items-center gap-6 text-blue-100/80 mb-6">
               <div className="flex flex-col">
-                <span className="text-white font-black text-xl">4.9/5</span>
-                <span className="text-[10px] text-blue-200 font-bold uppercase tracking-widest">Google Rating</span>
+                <span className="text-white font-black text-base md:text-lg">8 AM–9 PM IST</span>
+                <span className="text-[10px] text-blue-200 font-bold uppercase tracking-widest">Monday–Sunday</span>
               </div>
               <div className="w-px h-8 bg-white/20"></div>
               <div className="flex flex-col">
-                <span className="text-white font-black text-xl">50K+ AC Repairs</span>
-                <span className="text-[10px] text-blue-200 font-bold uppercase tracking-widest">Completed</span>
+                <span className="text-white font-black text-base md:text-lg">{LOCATION}</span>
+                <span className="text-[10px] text-blue-200 font-bold uppercase tracking-widest">In-House Technicians</span>
               </div>
             </div>
+
+            <p className="text-xs text-blue-100/70 max-w-xl leading-relaxed bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
+              {DISCLAIMER}
+            </p>
           </div>
 
           {/* Featured Image Area */}
@@ -149,8 +132,8 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                       <ICONS.Check className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-white font-black text-[10px] uppercase tracking-widest leading-none">Authorized</p>
-                      <p className="text-blue-400 font-bold text-[8px] uppercase tracking-widest">Delhi Hub</p>
+                      <p className="text-white font-black text-[10px] uppercase tracking-widest leading-none">Independent</p>
+                      <p className="text-blue-400 font-bold text-[8px] uppercase tracking-widest">{LOCATION}</p>
                     </div>
                   </div>
                 </div>
