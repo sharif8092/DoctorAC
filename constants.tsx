@@ -11,7 +11,7 @@ export const LOCATION = "Delhi, India";
 export const WORKING_HOURS = "Monday–Sunday, 8 AM–9 PM IST";
 export const ADDRESS = "Ground Floor Shop, Jai Ram House, Block-B, Hari Nagar Part-2, Badarpur, New Delhi - 110044";
 export const DISCLAIMER = "Doctor AC is an independent appliance repair service provider and is not affiliated with or authorized by any appliance manufacturer.";
-export const BRAND_NOTE = "All brand names and logos are used for identification purposes only.";
+export const BRAND_NOTE = "All brand names are used for identification purposes only.";
 
 export const AREAS = [
   "Delhi", "New Delhi", "Badarpur", "South East Delhi", "Rohini", "Dwarka",

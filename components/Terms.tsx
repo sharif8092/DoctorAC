@@ -47,12 +47,16 @@ const Terms: React.FC = () => {
             </section>
 
             <section id="charges" className="space-y-3 text-slate-600 leading-relaxed scroll-mt-24">
-              <h2 className="text-xl font-black text-slate-900">2. Service & Inspection Charges</h2>
+              <h2 className="text-xl font-black text-slate-900">2. Service, Inspection Charges & Quotations</h2>
+              <p>
+                Final charges depend on the appliance type, fault found, and required spare parts or refrigerant. Our quotation process works in four steps:
+              </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>Any applicable inspection/visit charge is shared clearly when booking your appointment.</li>
-                <li>After inspecting the appliance, our technician provides an estimate for labor, gas refilling, or spare parts before beginning repair work.</li>
-                <li>No repair work or part replacement is carried out without your explicit approval of the quoted cost.</li>
-                <li>For rentals, AMC plans, or used AC buy/sell inquiries, current rates and terms are confirmed individually before agreement.</li>
+                <li><strong>Booking inquiry:</strong> When you call or message us on WhatsApp at <a href={`tel:${PHONE_NUMBER}`} className="text-blue-600 font-semibold hover:underline">{PHONE_NUMBER}</a>, we confirm your locality and appliance issue and inform you of any applicable visit/inspection fee before scheduling the visit.</li>
+                <li><strong>On-site inspection:</strong> Our in-house technician diagnoses the appliance to identify the cause of the fault.</li>
+                <li><strong>Upfront quotation:</strong> Before any repair, gas refilling, or part replacement begins, you receive a clear cost breakdown covering labor, refrigerant (if needed), and spare parts.</li>
+                <li><strong>Approval first:</strong> No repair work or part replacement proceeds without your approval. If you decline the repair after inspection, only the visit/inspection fee confirmed at booking (if applicable) applies.</li>
+                <li>For AC/appliance rentals, AMC plans, or used AC buy/sell requests, current rates and terms are quoted individually before agreement.</li>
               </ul>
             </section>
 

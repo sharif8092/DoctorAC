@@ -3,12 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_NAME, LOCATION, WORKING_HOURS, DISCLAIMER, BRAND_NOTE } from '../constants';
 
-const brandLogos = [
-  { name: "LG", url: "/lg_logo.png" },
-  { name: "Daikin", url: "/daikin_logo.png" },
-  { name: "Samsung", url: "/samsung_logo.png" },
-  { name: "Voltas", url: "/voltas_logo.png" }
-];
+const servicedBrands = ["LG", "Daikin", "Samsung", "Voltas"];
 
 const About: React.FC = () => {
   return (
@@ -59,10 +54,15 @@ const About: React.FC = () => {
             </div>
 
             <div className="pt-8 border-t border-slate-100">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Brands We Service:</p>
-              <div className="flex flex-wrap items-center gap-6 opacity-40 grayscale">
-                {brandLogos.map(brand => (
-                  <img key={brand.name} src={brand.url} alt={brand.name} className="h-4 md:h-6 object-contain" />
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Brands We Service:</p>
+              <div className="flex flex-wrap items-center gap-3">
+                {servicedBrands.map(brand => (
+                  <span
+                    key={brand}
+                    className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs tracking-wide"
+                  >
+                    {brand}
+                  </span>
                 ))}
               </div>
               <p className="text-xs text-slate-600 mt-4 leading-relaxed font-medium">
